@@ -3,4 +3,4 @@ It is highly advisable to update database statistics in the Alfresco database as
 The commands to accomplish this are database specific - consult an experienced DBA for your specific make & model of database for details and further database tuning advice.
 
 ----
-Back to the [usage page](https://github.com/pmonks/alfresco-bulk-import/wiki/Usage).
+Back to [usage](https://github.com/pmonks/alfresco-bulk-import/wiki/Usage).
