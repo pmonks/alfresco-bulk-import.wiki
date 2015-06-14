@@ -116,7 +116,7 @@ Here's a fully worked example for ```IMG_1967.jpg.metadata.properties.xml```:
 ```
 
 #### Additional Notes on Metadata Files
-* You *must* specify the ```<?xml?>``` and ```<!DOCTYPE>``` tags as shown above - failing to do so causes the tool to skip the metadata file (with a warning in the Alfresco log).
+* You *must* specify the ```<?xml?>``` and ```<!DOCTYPE>``` tags as shown above - failing to do so causes the tool to skip the metadata file (with a warning in the Alfresco log).  Be especially careful of UTF-8 "Byte Order Mark" (BOM) characters at the start of XML files - they are invalid in XML files (since XML has its own method for identifying byte order) and because most editors treat them as invisible characters, they can cause extremely confusing metadata loading errors.
 * The metadata must conform to the type and aspect definitions configured in Alfresco (including mandatory fields, constraints and data types).  Any violations will terminate the import.
 * Peer associations between content items loaded by the tool are not yet supported - see [issue #16](https://github.com/pmonks/alfresco-bulk-import/issues/16).
   * Associations to objects that are already in the repository can be created, however, by supplying the NodeRef of the target object as the value of the property (see the ```cm:taggable``` property in the example above).
