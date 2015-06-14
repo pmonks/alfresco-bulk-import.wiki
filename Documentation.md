@@ -6,4 +6,4 @@
 * [For Developers](https://github.com/pmonks/alfresco-bulk-import/wiki/Developers)
 
 ----
-Back to the [project home page](https://github.com/pmonks/alfresco-bulk-import).
+Back to [project home](https://github.com/pmonks/alfresco-bulk-import).
