@@ -167,19 +167,14 @@ Here's a fully fleshed out example, showing all possible combinations of content
 ```
 
 ### In-Place Imports
-The Bulk Import Tool provides a performance optimisation technique referred to as an "in-place" import.  To use this feature, stage the source content directory (including any metadata and/or version files) to a directory inside the Alfresco content store, then run the tool normally.  The tool automatically detects that the source directory is already located "inside" the Alfresco content store, and will perform an "in-place" import rather than a default ("streaming") import.
+The Bulk Import Tool provides a performance optimisation technique referred to as an in-place import.  To use this feature, stage the source content directory (including any metadata and/or version files) to a directory inside the Alfresco content store, then run the tool normally.  The tool automatically detects that the source directory is already located "inside" the Alfresco content store, and will perform an in-place import rather than a default (streaming) import.
 
 #### Additional Notes on In-Place Imports
-* **Once in-place imported, you must not touch the source directory in any way (including reading it)!  Following such an import, Alfresco assumes it has exclusive access to those files, and any other concurrent access from other processes can cause system outages and/or data corruption.**
+* **Once in-place imported, you must not touch the source directory in any way (including reading it)!**  Following such an import, Alfresco assumes it has exclusive access to those files, and any other concurrent access from other processes can cause system outages and/or data corruption.
 * You do not need to modify the structure of the source directory to match Alfresco's default "timestamp hashbucket" structure.  In fact doing so is counterproductive as that directory structure would then be created in Alfresco (which is unlikely to be the desired directory structure for end users).
-* For ease of management later on, it's recommended that you place the source directory in a clearly named subdirectory of the contentstore.  For example ${ALFRESCO_HOME}/alf_data/contentstore/bulk-import.
+* For ease of management later on, it's recommended that you place the source directory in a clearly named subdirectory of the contentstore.  For example ```${ALFRESCO_HOME}/alf_data/contentstore/bulk-import```.
 * Because the shadow metadata files used by the import tool are never registered with the repository, Alfresco will not automatically clean them up after an import is complete.  If you wish to clean these files up you will need to manually do so after you're sure the import has succeeded.  While doing this you must be extremely careful not to remove any files that were, in fact, imported (see the previous point).
-* The contentstore-relative paths ("content URL") of in-place imported content must not exceed 255 characters.  This is an Alfresco limitation, and if the Bulk Import Tool detects that an otherwise in-place import eligible file is going to exceed that restriction, it will automatically revert to a streaming import for that one file.
-
-### Test Data
-The project includes a set of [test data](https://github.com/pmonks/alfresco-bulk-import/tree/master/test/data) that exercises the various features of the tool.
-
-There is also a 3rd party ["Super Size My Repo" Tool](https://github.com/lcabaceira/supersizemyrepo) that may be useful.  It can auto-generate files, folders and metadata in the format the tool expects, and offers some nice control over file format(s), folder sizes, file/folder ratios etc.
+* The contentstore-relative paths ("content URL") of in-place imported content must not exceed 255 characters (this is an Alfresco restriction).  If the Bulk Import Tool detects that an otherwise in-place import eligible file is going to exceed that restriction, it will automatically switch to a streaming import for that particular file.
 
 ----
 Back to [usage](https://github.com/pmonks/alfresco-bulk-import/wiki/Usage).
