@@ -1,0 +1,14 @@
+# Usage
+Using the tool is a three step process:
+
+1. [Prepare the source content set]()
+2. [Initiate the import]()
+3. [Perform post-import maintenance]()
+
+You may also optionally wish to:
+
+4. [Stop an in-progress import]()
+5. [Clean up (delete) a test, partial, or failed import]()
+
+----
+Back to the [main page](https://github.com/pmonks/alfresco-bulk-import/wiki/Documentation).
