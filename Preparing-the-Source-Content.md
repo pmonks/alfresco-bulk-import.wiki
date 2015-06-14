@@ -79,7 +79,7 @@ The Bulk Import Tool looks for a number of special keys, all of which are option
 * ```namespace``` - the namespace URI (*not* prefix!) to use for the node.  Defaults to ```http://www.alfresco.org/model/content/1.0```.
 * ```parentAssociation``` - the parent association type to use for the node.  Defaults to ```cm:contains```.
 
-##### Multi-valued Properties
+##### Multi-Valued Properties
 
 Multi-valued properties are delimited (see the ```separator``` special key above), but **not** trimmed - any whitespace before or after the delimiter value is retained verbatim and written into the property.
 
@@ -165,12 +165,10 @@ Here's a fully fleshed out example, showing all possible combinations of content
   IMG_1967.jpg                                <- "head" (latest) revision of the content
 ```
 
-### In Place Imports
+### In-Place Imports
 The Bulk Import Tool provides a performance optimisation technique referred to as an "in-place" import.  To use this feature, stage the source content directory (including any metadata and/or version files) to a directory inside the Alfresco content store, then run the tool normally.  The tool automatically detects that the source directory is already located "inside" the Alfresco content store, and will perform an "in-place" import rather than a default ("streaming") import.
 
-Important Note: 
-
-Notes:
+#### Additional Notes on In-Place Imports
 * **Once in-place imported, you must not touch the source directory in any way (including reading it)!  Following such an import, Alfresco assumes it has exclusive access to those files, and any other concurrent access from other processes can cause system outages and/or data corruption.**
 * You do not need to modify the structure of the source directory to match Alfresco's default "timestamp hashbucket" structure.  In fact doing so is counterproductive as that directory structure would then be created in Alfresco (which is unlikely to be the desired directory structure for end users).
 * For ease of management later on, it's recommended that you place the source directory in a clearly named subdirectory of the contentstore.  For example ${ALFRESCO_HOME}/alf_data/contentstore/bulk-import.
