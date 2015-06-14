@@ -11,6 +11,8 @@ The UI Web Script is an HTTP GET Web Script located at service path ```/bulk/imp
 Depending on the source you're using, there may be additional Source Settings as well.  The "Default" source (shipped with the Bulk Import Tool and selected by default) adds one extra field to the form:
 * ```Source directory``` - the directory on the server from which to read the source content.  This directory must be readable by the Alfresco server process.
 
+Note: This web script is not useful for scripted approaches (it's a convenience for humans only).
+
 ### Initiate Web Script
 The initiate Web Script is an HTTP POST Web Script located at service path ```/bulk/import/initiate``` that accepts the above form fields and initiates a bulk import with them.  These form fields are:
 
@@ -23,6 +25,8 @@ The initiate Web Script is an HTTP POST Web Script located at service path ```/b
 Depending on the source you're using, there may be additional Source Settings as well.  The "Default" source (shipped with the Bulk Import Tool and selected by default) adds one extra form field to the POST body:
 * ```sourceDirectory``` - (mandatory) the directory on the server from which to read the source content
 
+Note: This web script is useful for scripted approaches - it's used to initiate an import.
+
 ### Status Web Script
 The status Web Script is an HTTP GET Web Script located at service path ```/bulk/import/status``` that returns status information about the current (or previous, if an import isn't active) bulk import.  This Web Script supports two response formats:
 
@@ -31,13 +35,15 @@ The status Web Script is an HTTP GET Web Script located at service path ```/bulk
 
 Formats are chosen in the usual way for Web Scripts i.e. by appending the desired extension to the URL (e.g. ```http://alfrescohost:alfrescoport/alfresco/s/bulk/import/status.json```)
 
+Note: This web script is useful for scripted approaches - it's used to monitor the status of an import.
+
 #### Additional Notes about Status Information
-The Bulk Import Tool is capable of tracking a variable number of statistics, both for the repository (the so-called "target counters") and the source system that's providing content (the so-called "source counters").  It is important to understand that the number and names of these counters can differ from version to version of the tool, and (most especially) between different types of import source.  As a result, any scripting that uses these statistics needs to be designed in such a way that the number and names of both the target and source counters are not hardcoded (or if they are, that appropriate checks are taken to ensure they still exist).
+The Bulk Import Tool is capable of tracking a variable number of statistics, both for the repository (the so-called "target counters") and the source system that's providing content (the so-called "source counters").  It is important to remember when developing scripted solutions that the number and names of these counters can differ from version to version of the tool, and (most especially) between different types of source.  As a result, any scripting that uses these statistics needs to be designed in such a way that the number and names of both the target and source counters are not hardcoded (or if they are, that appropriate checks are taken to ensure they exist for a given call).
 
 ### A Note on Service Paths
-The service paths shown above are *not* the full URLs used to access these Web Scripts.  As with any Alfresco Web Script, you need to prefix them with the protocol (HTTP or HTTPS), host, port, Alfresco webapp context and service path before you'll have a URL you can actually use.
+The Web Script service paths shown above are *not* the full URLs used to access these Web Scripts.  As with any Alfresco Web Script, you need to prefix them with the protocol (HTTP or HTTPS), host, port, Alfresco webapp context and service path before you'll have a URL you can actually use in a browser, curl or wget request, or whatever.
  
-For example if you have the tool installed into a default Alfresco instance running on your local machine, the following URL will take you to the "UI" Web Script:
+As an example, if you have the Bulk Import Tool installed into a default Alfresco instance running on your local machine, the following URL will take you to the "UI" Web Script:
 
 ```
 http://localhost:8080/alfresco/s/bulk/import
