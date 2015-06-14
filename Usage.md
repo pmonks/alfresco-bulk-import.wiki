@@ -8,7 +8,7 @@ You may also optionally wish to:
 
 4. [Stop an in-progress import]()
 5. [Clean up (delete) a test, partial, or failed import]()
-6. [Generate test data]()
+6. [Generate test data](https://github.com/pmonks/alfresco-bulk-import/wiki/Test-Data)
 
 ----
 Back to the [main page](https://github.com/pmonks/alfresco-bulk-import/wiki/Documentation).
