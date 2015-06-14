@@ -1,4 +1,3 @@
-# Table of Contents
 * [Installation](https://github.com/pmonks/alfresco-bulk-import/wiki/Installation)
 * [Usage](https://github.com/pmonks/alfresco-bulk-import/wiki/Usage)
 * [Troubleshooting](https://github.com/pmonks/alfresco-bulk-import/wiki/Troubleshooting)
