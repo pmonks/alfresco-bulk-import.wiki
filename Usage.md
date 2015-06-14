@@ -1,4 +1,3 @@
-# Usage
 Using the tool is a three step process:
 
 1. [Prepare the source content set]()
