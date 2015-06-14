@@ -1,11 +1,9 @@
-# Installation
-
-## Prerequisites
+### Prerequisites
 Please make sure you are running a version of Alfresco that the Bulk Import Tool has been developed for.  As of the time of writing, this means Alfresco v5.0.  For earlier versions of Alfresco, please use a [v1.x release of the tool](https://github.com/pmonks/alfresco-bulk-filesystem-import).
 
 You also need to be running at least JDK 1.7 - the tool uses Java features that were added in this version and will not work on earlier versions.  Note that [Alfresco itself no longer supports older versions of Java](https://www.alfresco.com/services/subscription/supported-platforms) anyway.
 
-## Installation Steps
+### Installation Steps
 To install the Alfresco Bulk Import Tool:
 
 1. Download the latest AMP file from [the project's release page](https://github.com/pmonks/alfresco-bulk-import/releases)
@@ -16,7 +14,7 @@ To install the Alfresco Bulk Import Tool:
 
 Note: the embedded fork is unaffected by this operation - the two editions of the tool co-exist side-by-side.
 
-## Validating the Install
+### Validating the Install
 If the AMP file has been installed successfully, you will be able to browse to ```http://<alfrescohost>:<alfrescoport>/alfresco/s/bulk/import```.
 
 ----
