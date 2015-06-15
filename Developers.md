@@ -5,7 +5,7 @@ The Bulk Import Tool is, at its core, a set of UI-less Java logic, and as a resu
 The Bulk Import Tool offers 2 primary extension points:
 
 1. [Custom bulk import sources]() - these allow 3rd parties to extend the tool to read content from sources other than the Alfresco server's local filesystem.
-2. [Custom completion handler]() - these allow 3rd parties to extend the tool to invoke custom post-processing logic, once an import completes.
+2. [Custom completion handlers]() - these allow 3rd parties to extend the tool to invoke custom post-processing logic, once an import completes.
 
 ----
 Back to [wiki home](https://github.com/pmonks/alfresco-bulk-import/wiki/Home).
