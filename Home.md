@@ -3,6 +3,7 @@
 * [Usage](https://github.com/pmonks/alfresco-bulk-import/wiki/Usage)
 * [Troubleshooting](https://github.com/pmonks/alfresco-bulk-import/wiki/Troubleshooting)
 * [For Developers](https://github.com/pmonks/alfresco-bulk-import/wiki/Developers)
+* [FAQ](https://github.com/pmonks/alfresco-bulk-import/wiki/FAQ)
 
 # Other Resources
 * [Mailing List](https://groups.google.com/forum/#!forum/alfresco-bulk-filesystem-import)
