@@ -38,4 +38,4 @@ There are also some issues and mailing list discussions that describe symptoms t
 If you're having trouble with the tool, or think you've found a bug, please post a message on the [mailing list](https://groups.google.com/forum/#!forum/alfresco-bulk-filesystem-import) first.
 
 ----
-Back to [documentation](https://github.com/pmonks/alfresco-bulk-import/wiki/Documentation).
+Back to [table of contents](https://github.com/pmonks/alfresco-bulk-import/wiki/Home).
