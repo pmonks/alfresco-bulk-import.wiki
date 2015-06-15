@@ -1,7 +1,11 @@
 **Q.** Why are the instantaneous rates on the graphs so bursty?
+
 **A.** To avoid double counting (e.g. during a transactional retry), the tool only "counts" the target data when a transaction is committed.  This makes the various target counters appear to be a lot more bursty than they actually is.  The best solution is to focus on the moving average, since it's a better indicator of overall throughput.
 
+----
+
 **Q.** After a little while I'm seeing long periods of zero instantaneous activity, followed by a solitary large burst.  What's going on?
+
 **A.** This is partly related to the previous question, and is something I've observed in my test environment too.  While I'm not 100% sure I know the answer, what I think is happening is that transaction commits across the various worker threads end up falling into alignment.  Initially I figured it was just because I was starting all of the worker threads at the same time, but after adding in [staggered startup logic](https://github.com/pmonks/alfresco-bulk-import/blob/2.0-RC1/amp/src/main/java/org/alfresco/extension/bulkimport/impl/BulkImportThreadFactory.java#L53) what I saw was that the "coherence pattern" would eventually re-emerge anyway.  It's possible this is specific to the database I'm testing on (MySQL 5.6.25), and would be very keen to hear from a MySQL expert who might be able to explain the observed behaviour in more detail.
 
 ----
