@@ -20,7 +20,7 @@ Step #1 is critically important, otherwise this process becomes an infinite loop
 
 **Related Q.** I tried to run the Bulk Import Tool on multiple cluster nodes and got a JobLockService exception.
 
-**A.** You're using the embedded fork, which can only be running once per cluster.
+**A.** You're using the embedded fork, which is a cluster-singleton process.  One of numerous reasons to avoid the embedded fork.
 
 ----
 
