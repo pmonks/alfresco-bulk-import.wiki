@@ -11,4 +11,4 @@ You may also optionally wish to:
 6. [Generate test data](https://github.com/pmonks/alfresco-bulk-import/wiki/Test-Data)
 
 ----
-Back to [table of contents](https://github.com/pmonks/alfresco-bulk-import/wiki/Home).
+Back to [wiki home](https://github.com/pmonks/alfresco-bulk-import/wiki/Home).
