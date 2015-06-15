@@ -47,7 +47,7 @@ The Web Script service paths shown above are *not* the full URLs used to access 
  
 As an example, if you have the Bulk Import Tool installed into a default Alfresco instance running on your local machine, the following URL will take you to the "UI" Web Script:
 
-[http://localhost:8080/alfresco/s/bulk/import](http://localhost:8080/alfresco/s/bulk/import)
+[```http://localhost:8080/alfresco/s/bulk/import```](http://localhost:8080/alfresco/s/bulk/import)
 
 ----
 Back to [usage](https://github.com/pmonks/alfresco-bulk-import/wiki/Usage).
