@@ -2,7 +2,7 @@ Using the tool is a three step process:
 
 1. [Prepare the source content set](https://github.com/pmonks/alfresco-bulk-import/wiki/Preparing-the-Source-Content)
 2. [Initiate the import](https://github.com/pmonks/alfresco-bulk-import/wiki/Initiating-an-Import)
-3. [Perform post-import maintenance]()
+3. [Perform post-import maintenance](https://github.com/pmonks/alfresco-bulk-import/wiki/Post-Import-Maintenance)
 
 You may also optionally wish to:
 
