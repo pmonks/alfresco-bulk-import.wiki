@@ -6,8 +6,8 @@ Using the tool is a three step process:
 
 You may also optionally wish to:
 
-4. [Stop an in-progress import]()
-5. [Clean up (delete) a test, partial, or failed import]()
+4. [Stop an in-progress import](https://github.com/pmonks/alfresco-bulk-import/wiki/Stopping-an-Import)
+5. [Clean up (delete) a test, partial, or failed import](https://github.com/pmonks/alfresco-bulk-import/wiki/Cleaning-Up)
 6. [Generate test data](https://github.com/pmonks/alfresco-bulk-import/wiki/Test-Data)
 
 ----
