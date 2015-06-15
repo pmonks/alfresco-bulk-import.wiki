@@ -38,6 +38,8 @@ Formats are chosen in the usual way for Web Scripts i.e. by appending the desire
 Note: This web script is useful for scripted approaches - it's used to monitor the status of an import.
 
 #### Additional Notes about Status Information
+The status Web Script does not need to be open for an import to proceed - it is an entirely optional, resumable window into the status of any (background) bulk imports that are in progress.
+
 The Bulk Import Tool is capable of tracking a variable number of statistics, both for the repository (the so-called "target counters") and the source system that's providing content (the so-called "source counters").  It is important to remember when developing scripted solutions that the number and names of these counters can differ from version to version of the tool, and (most especially) between different types of source.  As a result, any scripting that uses these statistics needs to be designed in such a way that the number and names of both the target and source counters are not hardcoded (or if they are, that appropriate checks are taken to ensure they exist for a given call).
 
 ### A Note on Service Paths
