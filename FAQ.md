@@ -1,6 +1,6 @@
 **Q.** Why are the instantaneous rates on the graphs so bursty?
 
-**A.** To avoid double counting (e.g. during a transactional retry), the tool only "counts" the target data when a transaction is committed.  This makes the various target counters appear to be a lot more bursty than they actually is.  The best solution is to focus on the moving average, since it's a better indicator of overall throughput.
+**A.** To avoid double counting (e.g. during a transactional retry), the tool only "counts" the target data when a transaction is committed.  This makes the various target counters appear to be a lot more bursty than they actually are.  The best solution is to focus on the moving average, since it's a better indicator of overall throughput.
 
 ----
 
