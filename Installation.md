@@ -18,4 +18,4 @@ Note: the embedded fork is unaffected by this operation - the two editions of th
 If the AMP file has been installed successfully, you will be able to browse to ```http://<alfrescohost>:<alfrescoport>/alfresco/s/bulk/import```.
 
 ----
-Back to [documentation](https://github.com/pmonks/alfresco-bulk-import/wiki/Documentation).
+Back to [table of contents](https://github.com/pmonks/alfresco-bulk-import/wiki/Home).
