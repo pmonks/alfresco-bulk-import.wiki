@@ -14,6 +14,16 @@ Step #1 is critically important, otherwise this process becomes an infinite loop
 
 ----
 
+**Q.** Can I run imports on more than one server in an Alfresco cluster?
+
+**A.** Yes, though it may not accomplish much if your bottleneck is in a shared component (database, contentstore, network, source filesystem - see previous question).
+
+**Related Q.** I tried to run the Bulk Import Tool on multiple cluster nodes and got a JobLockService exception.
+
+**A.** You're using the embedded fork, which can only be running once per cluster.
+
+----
+
 **Q.** Why are the instantaneous rates on the graphs so bursty?
 
 **A.** To avoid double counting (e.g. during a transactional retry), the tool only "counts" the target data when a transaction is committed.  This makes the various target counters appear to be a lot more bursty than they actually are.  The best solution is to focus on the moving average, since it's a better indicator of overall throughput.
