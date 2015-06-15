@@ -1,3 +1,17 @@
+**Q.** I gave the Alfresco process a bunch more memory / CPU, but my import didn't speed up.  Shouldn't it have gotten a lot faster?
+
+**A.** No.  Bulk imports are usually I/O bound, so adding more CPU or memory capacity when neither is the bottleneck isn't going to help much, if at all.  Instead I'd focus on the classical performance tuning process:
+
+0. Quantify a performance objective (so you know when to stop)
+1. Measure the system
+2. Identify the bottleneck
+3. Fix the bottleneck
+4. Measure the system again.  If the performance objective isn't met, go to step 2.
+5. ???
+6. PROFIT!!!1
+
+----
+
 **Q.** Why are the instantaneous rates on the graphs so bursty?
 
 **A.** To avoid double counting (e.g. during a transactional retry), the tool only "counts" the target data when a transaction is committed.  This makes the various target counters appear to be a lot more bursty than they actually are.  The best solution is to focus on the moving average, since it's a better indicator of overall throughput.
