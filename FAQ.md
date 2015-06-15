@@ -2,13 +2,13 @@
 
 **A.** No.  Bulk imports are usually I/O bound, so adding more CPU or memory capacity when neither is the bottleneck isn't going to help much, if at all.  Instead I'd focus on the classical performance tuning process:
 
-0. Quantify a performance objective (so you know when to stop)
-1. Measure the system
-2. Identify the bottleneck
-3. Fix the bottleneck
-4. Measure the system again.  If the performance objective isn't met, go to step 2.
-5. ???
-6. PROFIT!!!1
+1. Quantify a performance objective (so you know when to stop)
+2. Measure the system
+3. Identify the bottleneck
+4. Fix the bottleneck
+5. Measure the system again.  If the performance objective isn't met, go to step 3.
+6. ???
+7. PROFIT!!!1
 
 ----
 
