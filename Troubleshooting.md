@@ -10,7 +10,7 @@ Although by default the tool is fairly terse in its logging output, it does in f
 
 To enable detailed logging:
 
-1. add one of the following lines to log4j.properties (or, if you're an Alfresco Enterprise customer, use JMX to add a new Log4J category if you'd prefer)
+1. add the following lines to log4j.properties (or, if you're an Alfresco Enterprise customer, use JMX to add a new Log4J category if you'd prefer):
 ```properties
 log4j.logger.org.alfresco.extension.bulkimport=debug
 # or for the highest level of logging:
