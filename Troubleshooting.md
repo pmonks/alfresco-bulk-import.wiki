@@ -9,6 +9,7 @@ Note that as of Alfresco v5.0, the default heap allocation (at least if Alfresco
 Although by default the tool is fairly terse in its logging output, it does in fact produce a lot of detailed logging output at debug and trace levels, and this output can be helpful in troubleshooting issues with the tool.
 
 To enable detailed logging:
+
 1. add one of the following lines to log4j.properties (or, if you're an Alfresco Enterprise customer, use JMX to add a new Log4J category if you'd prefer)
 ```properties
 log4j.logger.org.alfresco.extension.bulkimport=debug
