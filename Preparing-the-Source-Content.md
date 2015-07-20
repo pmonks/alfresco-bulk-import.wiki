@@ -122,7 +122,7 @@ Here's a fully worked example for ```IMG_1967.jpg.metadata.properties.xml```:
 * Peer associations between content items loaded by the tool are not yet supported - see [issue #16](https://github.com/pmonks/alfresco-bulk-import/issues/16).
   * Associations to objects that are already in the repository can be created, however, by supplying the NodeRef of the target object as the value of the property (see the ```cm:taggable``` property in the example above).
 * Date and/or time values must be specified using [ISO8601 format](http://www.iso.org/iso/date_and_time_format).
-  * You can also use the special value ```NOW``` (case-sennsitive) as the value of a date / time property, to specify that it should be populated with the server's date/time at the instant the item is imported.
+  * You can also use the special value ```NOW``` (case-sensitive) as the value of a date / time property, to specify that it should be populated with the server's date/time at the instant the item is imported.
 * Updating the aspects or metadata on existing content will _not_ remove any existing aspects not listed in the new metadata file - this tool is not intended to support full synchronisation.
 * The metadata loading facility can be used to decorate content that's already in the Alfresco repository, without having to upload that content again.  To use this mechanism, create a shadow metadata file as described above and import it with replace set to true.  The tool will match the shadow file up with the existing file in the repository and decorate it with the new metadata.
 
