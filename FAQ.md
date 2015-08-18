@@ -35,4 +35,10 @@ Step #1 is critically important, otherwise this process becomes an infinite loop
 **A.** This is partly related to the previous question, and is something I've observed in my test environment too.  While I'm not 100% sure I know the answer, what I think is happening is that transaction commits across the various worker threads end up falling into alignment.  Initially I figured it was just because I was starting all of the worker threads at the same time, but after adding in [staggered startup logic](https://github.com/pmonks/alfresco-bulk-import/blob/2.0-RC1/amp/src/main/java/org/alfresco/extension/bulkimport/impl/BulkImportThreadFactory.java#L53) what I saw was that the "coherence pattern" would eventually re-emerge anyway.  It's possible this is specific to the database I'm testing on (MySQL 5.6.25) but regardless, I'd be very keen to hear from a database expert who might be able to explain the observed behaviour in more detail.
 
 ----
+
+**Q.** What does batch "weight" mean?
+
+**A.** Nothing.  "Weight" is a unitless value that's simply used for comparing the approximate size of each imported node while constructing batches.  It's intended to reflect the amount of work the database will have to do while importing that node, but the value itself is meaningless (it's not "number of nodes" or "number of database rows" or anything like that - it's simply a unitless value).
+
+----
 Back to [wiki home](https://github.com/pmonks/alfresco-bulk-import/wiki/Home).
