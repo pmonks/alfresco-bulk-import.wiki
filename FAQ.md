@@ -38,7 +38,7 @@ Step #1 is critically important, otherwise this process becomes an infinite loop
 
 **Q.** What does batch "weight" mean?
 
-**A.** Nothing.  "Weight" is a unitless value that's simply used for comparing the approximate size of each imported node while constructing batches.  It's intended to reflect the amount of work the database will have to do while importing that node, but the value itself is meaningless (it's not "number of nodes" or "number of database rows" or anything like that - it's simply a unitless value).
+**A.** Nothing.  "Weight" is a unitless value that's simply used for comparing the approximate size of each imported node while constructing batches.  It's intended to be proportional to the amount of work the database will have to do while importing that node, but the value itself is meaningless (it's not "number of nodes" or "number of database rows" or anything like that - it's simply a unitless value).
 
 ----
 Back to [wiki home](https://github.com/pmonks/alfresco-bulk-import/wiki/Home).
