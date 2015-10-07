@@ -8,10 +8,8 @@ That said, the tool does provide a small number of tunables, all of which can be
 # content file size.
 alfresco-bulk-import.batch.weight=100
 
-# The size of the thread pool during the folder import phase (must be > 0)
-alfresco-bulk-import.folder.threadpool.size=2
-# The size of the thread pool during the file import phase (<= 0 means autosize
-# based on the number of CPU cores in the server)
+# The size of the thread pool (during the file import phase only)
+# <= 0 means autosize based on the number of CPU cores in the server
 alfresco-bulk-import.file.threadpool.size=-1
 
 # The maximum size (number of batches) allowed in the queue, before scanning
