@@ -17,7 +17,8 @@ Note: the embedded fork is unaffected by this operation - the two editions of th
 ### Validating the Install
 If the AMP file has been installed successfully, you will be able to browse to ```http://<alfrescohost>:<alfrescoport>/alfresco/s/bulk/import```.
 
-If you have default local install of Alfresco this would be [```http://localhost:8080/alfresco/s/bulk/import```](http://localhost:8080/alfresco/s/bulk/import).
+If you have default local install of Alfresco this would be:
+[```http://localhost:8080/alfresco/s/bulk/import```](http://localhost:8080/alfresco/s/bulk/import)
 
 ----
 Back to [wiki home](https://github.com/pmonks/alfresco-bulk-import/wiki/Home).
