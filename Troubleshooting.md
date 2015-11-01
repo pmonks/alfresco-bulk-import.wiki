@@ -34,7 +34,7 @@ Note that enabling this level of logging output will slow down the Bulk Import T
 
 ### Validating that Custom Content Models have been Registered with the Repository
 
-If you're seeing errors from the repository related to custom metadata properties, it's worth running the Data Dictionary Web Script (available at service path ```/bulk/import/datadictionary```) to confirm that the custom model has been correctly registered with the repository.  This Web Script displays a simple HTML representation of the entire Data Dictionary that's registered with the running Alfresco server - if a custom model isn't visible on that page it has **not** been registered correctly.
+If you're seeing errors from the repository related to custom metadata properties, it's worth running the [Data Dictionary Web Script](https://github.com/pmonks/alfresco-bulk-import/wiki/Review-Data-Dictionary) to confirm that the custom model has been correctly registered with the repository.  This Web Script displays a simple HTML representation of the entire Data Dictionary that's registered with the running Alfresco server - if a custom model isn't visible on that page it has **not** been registered correctly.
 
 ### Commonly Seen Symptoms
 
