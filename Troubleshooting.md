@@ -3,19 +3,19 @@ Before reporting issues with the tool or posting to the mailing list, please mak
 
 **The fork embedded and shipped with Alfresco is ancient, buggy, and slow, and its use is STRONGLY discouraged!**
 
-To determine whether you're using the embedded fork or the original (this) edition of the tool, look at the URL of the page you use to initiate an import.  If you see a path ending with ```bulkfsimport``` (for example [```http://localhost:8080/alfresco/service/bulkfsimport```](http://localhost:8080/alfresco/service/bulkfsimport)) you're using the embedded fork, and should cease immediately (did I mention it's ancient, buggy, and slow?).
+To determine whether you're using the embedded fork or the original (this) edition of the tool, look at the URL of the page you use to initiate an import.  If you see a path ending with ```bulkfsimport``` (for example [```http://localhost:8080/alfresco/s/bulkfsimport```](http://localhost:8080/alfresco/s/bulkfsimport)) you're using the embedded fork, and should cease immediately (did I mention it's ancient, buggy, and slow?).
 
-The path of the original edition ends with ```bulk/import``` (for example [```http://localhost:8080/alfresco/service/bulk/import```](http://localhost:8080/alfresco/service/bulk/import)).
+The path of the original edition ends with ```bulk/import``` (for example [```http://localhost:8080/alfresco/s/bulk/import```](http://localhost:8080/alfresco/s/bulk/import)).
 
 ### Environment Validation
-Before reporting issues with the tool, it is highly recommended to run the [Environment Validation Tool (EVT)](https://github.com/AlfrescoLabs/alfresco-environment-validation) and resolve all of the issues it identifies.  Alfresco will not function well if environment validation doesn't pass, and bulk imports are a particularly "heavy" operation for the repository.
+Before reporting issues with the tool, it is highly recommended to run the [Environment Validation Tool (EVT)](https://github.com/AlfrescoLabs/alfresco-environment-validation) and resolve all of the issues it identifies.  Alfresco will not function well if environment validation doesn't pass, and bulk imports are a particularly heavyweight operation for the repository.
 
 One environment-related issue that has been observed is bulk import performance trailing off as the import proceeds (often ending up at a fraction of the initial import rate), due to insufficient memory allocated to the Alfresco JVM.  Alfresco includes a number of auto-sized caches, and when Alfresco's heap is small these caches also end up small.  One explanation for the observed drop in performance is that as the amount of imported content grows, the effectiveness of these caches tails off, and if they're small to begin with there's a double impact (small cache + large dataset = cache thrashing).  The recommended solution is to ensure that the Alfresco JVM has as much heap allocated to it as possible - at least 2GB (as suggested by the EVT), but ideally 4GB or more.
 
 Note that as of Alfresco v5.0, the default heap allocation (at least if Alfresco is installed using the official installer), is already 4GB.
 
 ### Enabling Debug/Trace Logging
-Although by default the tool is fairly terse in its logging output, it does in fact produce a lot of detailed logging output at debug and trace levels, and this output can be helpful in troubleshooting issues with the tool.
+Although by default the tool is fairly terse in its logging output, it does in fact produce a **lot** of detailed logging output at debug and trace levels, and this output can be helpful in troubleshooting issues with the tool.
 
 To enable detailed logging:
 
@@ -30,7 +30,7 @@ log4j.logger.org.alfresco.extension.bulkimport=debug
 
 All messages logged by the tool are prefixed with the text ```BULKIMPORT```, making grepping of the log for relevant messages easier (i.e. ```tail -f alfresco.log | grep BULKIMPORT```).
 
-Note that enabling this level of logging output will slow down the Bulk Import Tool, and will result in the ```alfresco.log``` file consuming substantially more disk space as well.  It should not be left at this setting for most long term uses.
+Note that enabling this level of logging output will slow down the Bulk Import Tool, and will result in the ```alfresco.log``` file consuming substantially more disk space as well.  **It should not be left at this setting for long!**
 
 ### Validating that Custom Content Models have been Registered with the Repository
 
