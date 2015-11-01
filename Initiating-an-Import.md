@@ -1,7 +1,10 @@
 The Bulk Import Tool is implemented as a background job inside the Alfresco server application, and as such the native interface to the tool is a Java API (see [Developers](https://github.com/pmonks/alfresco-bulk-import/wiki/Developers) for more information on using that API).  This native interface is then wrapped into a variety of higher level, optional "convenience" mechanisms, including the following repository-tier Web Scripts.  These Web Scripts allow imports to be initiated and monitored either manually or via scripting (i.e. using [curl](http://curl.haxx.se/), [wget](http://www.gnu.org/software/wget/), the excellent [httpie](https://github.com/jkbrzt/httpie) or similar tools).
 
 ### UI Web Script
-The UI Web Script is an HTTP GET Web Script located at service path ```/bulk/import``` that presents a simple HTML form to the user, containing (at least) the following form fields:
+The UI Web Script is an HTTP GET Web Script located at service path ```/bulk/import```.  If you have default local install of Alfresco this equate to:
+[```http://localhost:8080/alfresco/s/bulk/import```](http://localhost:8080/alfresco/s/bulk/import)
+
+This Web Script presents a simple HTML form to the user, containing (at least) the following form fields:
 
 * ```Source``` - the type of source to use for the import.  The Bulk Import Tool only ships with a single source (called "Default"), but your installation may have others developed by 3rd parties.
 * ```Target space``` - the target space in the repository to import the content into.  This field has an autocomplete function - as you start typing it will offer suggestions of spaces in the repository with matching names.
@@ -28,12 +31,18 @@ Depending on the source you're using, there may be additional Source Settings as
 Note: This web script is useful for scripted approaches - it's used to initiate an import.
 
 ### Status Web Script
-The status Web Script is an HTTP GET Web Script located at service path ```/bulk/import/status``` that returns status information about the current (or previous, if an import isn't active) bulk import.  This Web Script supports two response formats:
+The status Web Script is an HTTP GET Web Script located at service path ```/bulk/import/status``` that returns status information about the current (or previous, if an import isn't active) bulk import.
+
+If you have default local install of Alfresco this equate to:
+[```http://localhost:8080/alfresco/s/bulk/import/status```](http://localhost:8080/alfresco/s/bulk/import/status)
+
+This Web Script supports two response formats:
 
 1. HTML - useful for human monitoring of imports (default)
 2. JSON - useful for scripted monitoring of imports
 
-Formats are chosen in the usual way for Web Scripts i.e. by appending the desired extension to the URL (e.g. ```http://alfrescohost:alfrescoport/alfresco/s/bulk/import/status.json```)
+Formats are chosen in the usual way for Web Scripts i.e. by appending the desired extension to the URL.  For example ```http://<alfrescohost>:<alfrescoport>/alfresco/s/bulk/import/status.json``` - if you have default local install of Alfresco this equate to:
+[```http://localhost:8080/alfresco/s/bulk/import/status.json```](http://localhost:8080/alfresco/s/bulk/import/status.json)
 
 Note: This web script is useful for scripted approaches - it's used to monitor the status of an import.
 
