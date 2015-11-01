@@ -1,7 +1,7 @@
 ### Prerequisites
 Please make sure you are running a version of Alfresco that the Bulk Import Tool has been developed for.  As of the time of writing, this means Alfresco v5.0.  For earlier versions of Alfresco, please use a [v1.x release of the tool](https://github.com/pmonks/alfresco-bulk-filesystem-import).
 
-You also need to be running at least JDK 1.7 - the tool uses Java features that were added in this version and will not work on earlier versions.  Note that [Alfresco itself no longer supports older versions of Java](https://www.alfresco.com/services/subscription/supported-platforms) anyway.
+You also need to be running at least JDK 1.7 (JDK 1.8 preferred) - the tool uses Java features that were added in version 1.7 and will not work on earlier versions.  Note that [Alfresco itself no longer supports older versions of Java](https://www.alfresco.com/services/subscription/supported-platforms) anyway, and JDK 1.7 has Limited Support from Alfresco.
 
 ### Installation Steps
 To install the Alfresco Bulk Import Tool:
