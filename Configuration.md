@@ -16,9 +16,9 @@ alfresco-bulk-import.file.threadpool.size=-1
 # receives back-pressure (i.e. gets blocked)
 alfresco-bulk-import.batch.queue.size=100
 
-# How long to keep inactive threads alive
-alfresco-bulk-import.threadpool.keepAlive.time=30
-alfresco-bulk-import.threadpool.keepAlive.units=SECONDS
+# How long to keep inactive threads alive - see https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/TimeUnit.html for available units
+alfresco-bulk-import.threadpool.keepAlive.time=10
+alfresco-bulk-import.threadpool.keepAlive.units=MINUTES
 ```
 
 Tuning Alfresco itself is also worthwhile, although in general I recommend focusing on the database as the first priority.
