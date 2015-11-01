@@ -8,7 +8,7 @@ To install the Alfresco Bulk Import Tool:
 
 1. Download the latest AMP file from [the project's release page](https://github.com/pmonks/alfresco-bulk-import/releases)
 2. Shutdown your Alfresco instance
-3. Make a backup of the original alfresco.war file.  On Tomcat, this is located in ```${ALFRESCO_HOME}/tomcat/webapps```
+3. Make a backup of the original ```alfresco.war``` file.  For a default Tomcat installation, this is located in ```${ALFRESCO_HOME}/tomcat/webapps```
 4. Use the [Alfresco Module Management Tool](http://docs.alfresco.com/5.0/concepts/dev-extensions-modules-management-tool.html) to install the AMP file downloaded in step 1
 5. Restart Alfresco, watching the log carefully for errors
 
