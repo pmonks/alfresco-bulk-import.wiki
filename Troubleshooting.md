@@ -3,7 +3,7 @@ Before reporting issues with the tool or posting to the mailing list, please mak
 
 **The fork embedded and shipped with Alfresco is ancient, buggy, and slow, and its use is STRONGLY discouraged!**
 
-To determine whether you're using the embedded fork or the original (this) edition of the tool, look at the URL of the page you use to initiate an import.  If you see a path end in ```bulkfsimport``` (for example ```http://localhost:8080/alfresco/service/bulkfsimport```) you're using the embedded fork, and should cease immediately (did I mention it's ancient, buggy, and slow?).
+To determine whether you're using the embedded fork or the original (this) edition of the tool, look at the URL of the page you use to initiate an import.  If you see a path ending with ```bulkfsimport``` (for example ```http://localhost:8080/alfresco/service/bulkfsimport```) you're using the embedded fork, and should cease immediately (did I mention it's ancient, buggy, and slow?).
 
 The path of the original edition ends with ```bulk/import``` (for example ```http://localhost:8080/alfresco/service/bulk/import```).
 
