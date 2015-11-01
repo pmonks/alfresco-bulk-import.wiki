@@ -3,9 +3,9 @@ Before reporting issues with the tool or posting to the mailing list, please mak
 
 **The fork embedded and shipped with Alfresco is ancient, buggy, and slow, and its use is STRONGLY discouraged!**
 
-To determine whether you're using the embedded fork or the original (this) edition of the tool, look at the URL of the page you use to initiate an import.  If you see a path ending with ```bulkfsimport``` (for example ```http://localhost:8080/alfresco/service/bulkfsimport```) you're using the embedded fork, and should cease immediately (did I mention it's ancient, buggy, and slow?).
+To determine whether you're using the embedded fork or the original (this) edition of the tool, look at the URL of the page you use to initiate an import.  If you see a path ending with ```bulkfsimport``` (for example [```http://localhost:8080/alfresco/service/bulkfsimport```](http://localhost:8080/alfresco/service/bulkfsimport)) you're using the embedded fork, and should cease immediately (did I mention it's ancient, buggy, and slow?).
 
-The path of the original edition ends with ```bulk/import``` (for example ```http://localhost:8080/alfresco/service/bulk/import```).
+The path of the original edition ends with ```bulk/import``` (for example [```http://localhost:8080/alfresco/service/bulk/import```](http://localhost:8080/alfresco/service/bulk/import)).
 
 ### Environment Validation
 Before reporting issues with the tool, it is highly recommended to run the [Environment Validation Tool (EVT)](https://github.com/AlfrescoLabs/alfresco-environment-validation) and resolve all of the issues it identifies.  Alfresco will not function well if environment validation doesn't pass, and bulk imports are a particularly "heavy" operation for the repository.
