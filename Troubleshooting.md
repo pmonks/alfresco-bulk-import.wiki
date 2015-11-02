@@ -1,5 +1,5 @@
 ### Embedded Fork
-Before reporting issues with the tool or posting to the mailing list, please make sure you've downloaded, installed, and are running the original edition (available [here](https://github.com/pmonks/alfresco-bulk-import/releases)).
+Before reporting issues with the tool or posting to the mailing list, please make sure you've downloaded, installed, and are running the original edition, [available from this project](https://github.com/pmonks/alfresco-bulk-import/releases)).
 
 **The fork embedded and shipped with Alfresco is ancient, buggy, and slow, and its use is STRONGLY discouraged!**
 
