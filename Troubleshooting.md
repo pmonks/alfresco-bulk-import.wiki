@@ -32,7 +32,7 @@ All messages logged by the tool are prefixed with the text ```BULKIMPORT```, mak
 
 Note that enabling this level of logging output will slow down the Bulk Import Tool, and will result in the ```alfresco.log``` file consuming substantially more disk space as well.  **It should not be left at this setting for long!**
 
-### Validating that Custom Content Models have been Registered with the Repository
+### Validating that Custom Content Models have been Deployed to the Repository
 
 If you're seeing errors from the repository related to custom metadata properties, it's worth running the [Data Dictionary Web Script](https://github.com/pmonks/alfresco-bulk-import/wiki/Review-Data-Dictionary) to confirm that the custom model has been correctly deployed to the repository.  This Web Script displays a simple HTML representation of the entire Data Dictionary that's registered with the running Alfresco server - if a custom content model isn't visible on that page it has **not** been deployed correctly.
 
