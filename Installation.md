@@ -15,9 +15,7 @@ To install the Alfresco Bulk Import Tool:
 Note: the embedded fork is unaffected by this operation - the two editions of the tool co-exist side-by-side.
 
 ### Validating the Install
-If the AMP file has been installed successfully, you will be able to browse to ```http://<alfrescohost>:<alfrescoport>/alfresco/s/bulk/import``` and see the tool's initiation UI.
-
-If you have default local install of Alfresco this would be:
+If the AMP file has been installed successfully, you will be able to browse to ```http://<alfrescohost>:<alfrescoport>/alfresco/s/bulk/import``` and see the tool's initiation UI.  If you have default local install of Alfresco this would be:
 [```http://localhost:8080/alfresco/s/bulk/import```](http://localhost:8080/alfresco/s/bulk/import)
 
 ----
