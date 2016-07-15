@@ -60,7 +60,7 @@ During this single-threaded phase the worker threads haven't been created yet, a
 
 ----
 
-**Q.** Why is the count of "folders scanned" so much higher than the actual number of folders on disk in the source content set?
+### Q. Why is the count of "folders scanned" so much higher than the actual number of folders on disk in the source content set?
 
 **A.** The "Default" source (which imports from a filesystem) scans the source content set twice (see the FAQ item above regarding confusing thread counts, for an explanation of why this is done):
 
