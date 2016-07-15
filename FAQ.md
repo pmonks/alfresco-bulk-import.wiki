@@ -36,6 +36,12 @@ Step #1 is critically important, otherwise this process becomes an infinite loop
 
 ----
 
+**Q.** At the start of an import, I see a high "nodes imported per second" reading, but "bytes imported per second" is stuck on zero.  What's happening?
+
+**A.** The tool imports the entire directory structure first, before importing any files.  Directories count as nodes in the repository, but are (obviously) empty - they contain no data.
+
+----
+
 **Q.** What does batch "weight" mean?
 
 **A.** Nothing.  "Weight" is a unitless value that's simply used for comparing the approximate size of each imported node while constructing batches.  It's intended to be proportional to the amount of work the database will have to do while importing that node, but the value itself is meaningless (it's not "number of nodes" or "number of database rows" or anything like that - it's simply a unitless value).
