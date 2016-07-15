@@ -44,12 +44,13 @@ Step #1 is critically important, otherwise this process becomes an infinite loop
 
 **Q.** At the start of an import, I see "Threads: 0 active of 0 total", but the import seems to be progressing.  Why is this?
 
-**A.** The tool imports the directory structure and the first couple of batches of content on a single thread:
+**A.** The tool imports the directory structure and the first couple of batches of content on a single thread, since:
 
-1. the directories because the batches may have dependencies (and multi-threaded importing only approximately imports in on-disk order, so multi-threading would introduce the risk of out-of-order imports)
-2. the first couple of batches as a performance optimisation for very small imports (for small imports the cost of spinning up the multi-threaded import machinery outweighs the benefits).
+1. directories are "dependent" on each (they can be nested), so it's not possible to reliably import the structure in a multi-threaded way - multi-threaded imports don't guarantee ordering, meaning it would be  possible for a child folder to be imported before its parent has been imported (which will fail for obvious reasons)
 
-During this single-threaded phase the worker threads haven't been created yet, and so the tool reports that zero threads are active (it's reporting on the size of the thread pool).  Arguably it should report that 1 thread is active, even though that thread is not part of the thread pool - feel free to [raise an issue](https://github.com/pmonks/alfresco-bulk-import/issues/new) if you think this is problematic.
+2. for small imports the cost of spinning up the multi-threaded import machinery outweighs the benefits, so the first couple of batches (couple of hundred files) are imported serially, and only once a certain threshold is reached (currently 3 batches, but this is an internal implementation detail that may change) does multi-threading kick in
+
+During this single-threaded phase the worker threads haven't been created yet, and so the tool reports that zero threads are active (it's reporting on the size of the worker thread pool).  Arguably it should report that 1 thread is active, even though that thread is not part of the worker thread pool - feel free to [raise an issue](https://github.com/pmonks/alfresco-bulk-import/issues/new) if you think this is problematic.
 
 ----
 
