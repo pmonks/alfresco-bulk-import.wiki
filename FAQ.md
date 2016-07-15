@@ -59,4 +59,15 @@ During this single-threaded phase the worker threads haven't been created yet, a
 **A.** Nothing.  "Weight" is a unitless value that's simply used for comparing the approximate size of each imported node while constructing batches.  It's intended to be proportional to the amount of work the database will have to do while importing that node, but the value itself is meaningless (it's not "number of nodes" or "number of database rows" or anything like that - it's simply a unitless value).
 
 ----
+
+**Q.** Why is the count of "folders scanned" so much higher than the actual number of folders on disk in the source content set?
+
+**A.** The "Default" source (which imports from a filesystem) scans the source content set twice (see the FAQ item above regarding confusing thread counts, for an explanation of why this is done):
+
+1. to enumerate all of the folders in the source content set and submit them for import
+2. to enumerate all of the files in the source content set and submit them for import
+
+While this may seem inefficient, it is preferable than scanning once and holding the entire set of filenames in memory - the memory usage with that approach would be O(N) on the number of folders + files in the source content set, and could easily exceed the total heap available to Alfresco in the presence of large (multi-million node) source content sets.  In addition, on modern platforms, performing a recursive folder listing is reasonably fast - no file data is being read, just the index entries (inodes in Unixland) in the filesystem, and most operating systems have caches for these data structures anyway.
+
+----
 Back to [wiki home](https://github.com/pmonks/alfresco-bulk-import/wiki/Home).
