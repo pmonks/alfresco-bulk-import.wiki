@@ -67,14 +67,11 @@ During this single-threaded phase the worker threads haven't been created yet, a
 1. to enumerate all of the folders in the source content set and submit them for import
 2. to enumerate all of the files in the source content set and submit them for import
 
-While this may seem inefficient, it is preferable than scanning once and holding the entire set of filenames in memory - the memory usage with that approach would be O(N) on the number of folders + files in the source content set, and could easily exceed the total heap available to Alfresco in the presence of large (multi-million node) source content sets.  In addition, on modern platforms, performing a recursive folder listing is reasonably fast - no file data is being read, just the index entries in the filesystem (inodes in Unixland), and most operating systems have caches for these data structures.
+While this may seem inefficient, it is preferable than scanning once and holding the entire set of filenames in memory - the memory usage with that approach would be O(N) on the number of folders + files in the source content set, and could easily exceed the total heap available to the tool in the presence of large (multi-million node) source content sets.  In addition, on modern platforms, performing a recursive folder listing is reasonably fast - no file data is being read, just the index entries in the filesystem (inodes in Unixland), and most operating systems have caches for these data structures.
 
 Some quick math, because I was intrigued.  On the JVM on my Mac (`java version "1.8.0_92" Java(TM) SE Runtime Environment (build 1.8.0_92-b14) Java HotSpot(TM) 64-Bit Server VM (build 25.92-b14, mixed mode)`) a `java.io.File` object has a fixed overhead of approximately 70 bytes, and consumes a byte for every character in the fully qualified path of that file (it's probably more than that if the path contains Unicode characters).  If we assume the average fully qualified path length is around 50 characters, that means each `java.io.File` object will consume, on average, 120 bytes.  If we naively assume that the tool can consume 100MB of the Alfresco heap without causing instability in the system, that means we can store `104,857,600 ÷ 120`, or approximately 870,000 File objects before we start running into trouble.
 
 870,000 source files is not especially large for an import, especially ones that contain shadow metadata and version files (which each count towards the File total, but don't count towards the imported node count).  Given that the tool is regularly used for imports containing millions to tens-of-millions of imported nodes (which translates to an even higher number of source files on-disk), it's clear that caching these file entries simply to save ourselves a second scan of the source content set isn't justifiable.
-
-[This FAQ item](https://github.com/pmonks/alfresco-bulk-import/wiki/FAQ#q-at-the-start-of-an-import-i-see-threads-0-active-of-0-total-but-the-import-seems-to-be-progressing--why-is-this) explains _why_ the source content set is scanned twice.
-
 
 ----
 Back to [wiki home](https://github.com/pmonks/alfresco-bulk-import/wiki/Home).
