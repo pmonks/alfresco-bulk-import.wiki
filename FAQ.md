@@ -74,4 +74,12 @@ Some quick math, because I was intrigued.  On the JVM on my Mac (`java version "
 870,000 source files is not especially large for an import, especially ones that contain shadow metadata and version files (which each count towards the File total, but don't count towards the imported node count).  Given that the tool is regularly used for imports containing millions to tens-of-millions of imported nodes (which translates to an even higher number of source files on-disk), it's clear that caching these file entries simply to save ourselves a second scan of the source content set isn't justifiable.
 
 ----
+
+### Q. What are these `2016-01-01 00:00:00,000 WARN [org.alfresco.repo.cache.TransactionalCache.org.alfresco.cache.node.aspectsTransactionalCache] [http-bio-8080-exec-13] Transactional update cache 'org.alfresco.cache.node.aspectsTransactionalCache' is full (65000).` warnings in the log?  Should I be concerned??
+
+**A.** Generally these can be ignored without serious consequences - they're an indication that one of Alfresco's caches is full and has had to be flushed.  While there are performance impacts when this happens, your import should continue to function correctly (albeit more slowly than might otherwise happen).  That said you may wish to allocate more RAM to the Alfresco JVM (if possible) so that these caches can be sized larger.
+
+There's [a good blog post](https://www.alfresco.com/blogs/lcabaceira/2014/05/29/repository-caches/) that goes into more detail on this, and other, Alfresco caching issues.
+
+----
 Back to [wiki home](https://github.com/pmonks/alfresco-bulk-import/wiki/Home).
