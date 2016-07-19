@@ -1,3 +1,5 @@
+> Note: These Web Scripts were added in v2.1.0 of the tool - they are not available in earlier versions.
+
 ### Pause Web Script
 The pause Web Script is an HTTP POST Web Script located at service path ```/bulk/import/pause``` that will pause an in-progress import (or return an error, if one isn't in progress or if it's already paused).  The current state of the bulk import tool can be determined via the [status Web Script](https://github.com/pmonks/alfresco-bulk-import/wiki/Initiating-an-Import#status-web-script).
 
