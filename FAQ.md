@@ -1,3 +1,21 @@
+
+Table of Contents
+=================
+
+* [Q\. I gave the Alfresco process a bunch more memory / CPU, but my import didn't speed up\.  Shouldn't it have gotten a lot faster?](#q-i-gave-the-alfresco-process-a-bunch-more-memory--cpu-but-my-import-didnt-speed-up--shouldnt-it-have-gotten-a-lot-faster)
+* [Q\. Can I run imports on more than one server in an Alfresco cluster?](#q-can-i-run-imports-on-more-than-one-server-in-an-alfresco-cluster)
+* [Related Q\. I tried to run the Bulk Import Tool on multiple cluster nodes and got a JobLockService exception\.](#related-q-i-tried-to-run-the-bulk-import-tool-on-multiple-cluster-nodes-and-got-a-joblockservice-exception)
+* [Q\. Why are the instantaneous rates on the graphs so bursty?](#q-why-are-the-instantaneous-rates-on-the-graphs-so-bursty)
+* [Q\. After a little while I'm seeing long periods of zero instantaneous activity, followed by a solitary large burst\.  What's going on?](#q-after-a-little-while-im-seeing-long-periods-of-zero-instantaneous-activity-followed-by-a-solitary-large-burst--whats-going-on)
+* [Q\. At the start of an import, I see a high "nodes imported per second" reading, but "bytes imported per second" is stuck on zero\.  What's happening?](#q-at-the-start-of-an-import-i-see-a-high-nodes-imported-per-second-reading-but-bytes-imported-per-second-is-stuck-on-zero--whats-happening)
+* [Q\. At the start of an import, I see "Threads: 0 active of 0 total", but the import seems to be progressing\.  Why is this?](#q-at-the-start-of-an-import-i-see-threads-0-active-of-0-total-but-the-import-seems-to-be-progressing--why-is-this)
+* [Q\. What does batch "weight" mean?](#q-what-does-batch-weight-mean)
+* [Q\. Why is the count of "folders scanned" so much higher than the actual number of folders on disk in the source content set?](#q-why-is-the-count-of-folders-scanned-so-much-higher-than-the-actual-number-of-folders-on-disk-in-the-source-content-set)
+* [Q\. What are these 2016\-01\-01 00:00:00,000 WARN [org\.alfresco\.repo\.cache\.TransactionalCache\.org\.alfresco\.cache\.node\.aspectsTransactionalCache] [http\-bio\-8080\-exec\-13] Transactional update cache 'org\.alfresco\.cache\.node\.aspectsTransactionalCache' is full (65000)\. warnings in the log?  Should I be concerned??](#q-what-are-these-2016-01-01-000000000-warn-orgalfrescorepocachetransactionalcacheorgalfrescocachenodeaspectstransactionalcache-http-bio-8080-exec-13-transactional-update-cache-orgalfrescocachenodeaspectstransactionalcache-is-full-65000-warnings-in-the-log--should-i-be-concerned)
+* [Q\. Why does VersionEye says the tool's dependencies are insecure (![Dependency Status](https://www.versioneye.com/user/projects/577fc7185bb1390040177bff/badge.svg?style=flat-square))?](#q-why-does-versioneye-says-the-tools-dependencies-are-insecure-)
+
+----
+
 ### Q. I gave the Alfresco process a bunch more memory / CPU, but my import didn't speed up.  Shouldn't it have gotten a lot faster?
 
 **A.** No.  Bulk imports are usually I/O bound, so adding more CPU or memory capacity when neither is the bottleneck isn't going to help much, if at all.  Instead I'd focus on the classical performance tuning process:
