@@ -35,7 +35,7 @@ Step #1 is critically important, otherwise this process becomes an infinite loop
 
 **A.** Yes, though it may not accomplish much if your bottleneck is in a shared component (database, contentstore, network, source filesystem - see previous question).
 
-**Related Q.** I tried to run the Bulk Import Tool on multiple cluster nodes and got a JobLockService exception.
+**Related Q. I tried to run the Bulk Import Tool on multiple cluster nodes and got a JobLockService exception.**
 
 **A.** You're using the embedded fork, which is a cluster-singleton process.  One of numerous reasons to avoid the embedded fork.
 
