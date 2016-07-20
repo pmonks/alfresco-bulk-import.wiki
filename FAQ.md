@@ -82,4 +82,10 @@ Some quick math, because I was intrigued.  On the JVM on my Mac (`java version "
 There's [a good blog post](https://www.alfresco.com/blogs/lcabaceira/2014/05/29/repository-caches/) that goes into more detail on this, and other, Alfresco caching issues.
 
 ----
+
+### Q. Why does VersionEye says the tool's dependencies are insecure ([![Dependency Status](https://www.versioneye.com/user/projects/577fc7185bb1390040177bff/badge.svg?style=flat-square)](https://www.versioneye.com/user/projects/577fc7185bb1390040177bff?child=summary#tab-dependencies))?
+
+**A.** The bulk import tool has no direct dependencies, beyond the core Alfresco Java APIs (as provided by the [Alfresco SDK](https://artifacts.alfresco.com/nexus/content/repositories/alfresco-docs/alfresco-sdk-aggregator/latest/index.html).  By default VersionEye evaluates the security of all transitive dependencies, which includes all of Alfresco's own dependencies, some of which are indeed insecure.  If this is of concern, I'd suggest creating a [JIRA](http://issues.alfresco.com/) and/or [support request](http://support.alfresco.com/) directly with Alfresco.
+
+----
 Back to [wiki home](https://github.com/pmonks/alfresco-bulk-import/wiki/Home).
