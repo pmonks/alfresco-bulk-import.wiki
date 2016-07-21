@@ -11,7 +11,7 @@ Table of Contents
 * [Q\. What does batch "weight" mean?](#q-what-does-batch-weight-mean)
 * [Q\. Why is the count of "folders scanned" so much higher than the actual number of folders on disk in the source content set?](#q-why-is-the-count-of-folders-scanned-so-much-higher-than-the-actual-number-of-folders-on-disk-in-the-source-content-set)
 * [Q\. What are these "Transactional update cache 'org\.alfresco\.cache\.node\.aspectsTransactionalCache' is full (65000)\." warnings in the log?  Should I be concerned??](#q-what-are-these-2016-01-01-000000000-warn-orgalfrescorepocachetransactionalcacheorgalfrescocachenodeaspectstransactionalcache-http-bio-8080-exec-13-transactional-update-cache-orgalfrescocachenodeaspectstransactionalcache-is-full-65000-warnings-in-the-log--should-i-be-concerned)
-* [Q\. Why does VersionEye says the tool's dependencies are insecure (![Dependency Status](https://www.versioneye.com/user/projects/577fc7185bb1390040177bff/badge.svg?style=flat-square))?](#q-why-does-versioneye-says-the-tools-dependencies-are-insecure-)
+* [Q\. Why does VersionEye say the tool's dependencies are insecure (![Dependency Status](https://www.versioneye.com/user/projects/577fc7185bb1390040177bff/badge.svg?style=flat-square))?](#q-why-does-versioneye-say-the-tools-dependencies-are-insecure-)
 
 ----
 
@@ -100,7 +100,7 @@ There's [a good blog post](https://www.alfresco.com/blogs/lcabaceira/2014/05/29/
 
 ----
 
-### Q. Why does VersionEye says the tool's dependencies are insecure ([![Dependency Status](https://www.versioneye.com/user/projects/577fc7185bb1390040177bff/badge.svg?style=flat-square)](https://www.versioneye.com/user/projects/577fc7185bb1390040177bff?child=summary#tab-dependencies))?
+### Q. Why does VersionEye say the tool's dependencies are insecure ([![Dependency Status](https://www.versioneye.com/user/projects/577fc7185bb1390040177bff/badge.svg?style=flat-square)](https://www.versioneye.com/user/projects/577fc7185bb1390040177bff?child=summary#tab-dependencies))?
 
 **A.** The bulk import tool has no direct dependencies, beyond the core Alfresco Java APIs (as provided by the [Alfresco SDK](https://artifacts.alfresco.com/nexus/content/repositories/alfresco-docs/alfresco-sdk-aggregator/latest/index.html)).  However by default VersionEye evaluates the security of all _transitive_ dependencies, which includes all of Alfresco's own dependencies, some of which are indeed insecure.  If this is of concern, I'd suggest creating a [JIRA](http://issues.alfresco.com/) and/or [support request](http://support.alfresco.com/) directly with Alfresco.
 
