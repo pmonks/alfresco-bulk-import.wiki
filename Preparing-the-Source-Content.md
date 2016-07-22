@@ -78,7 +78,7 @@ The Bulk Import Tool looks for a number of special keys, all of which are option
 * ```aspects``` - contains a delimited list (see ```separator```) of the qualified names of the aspect(s) to attach to the file or folder.  Defaults to the empty list (no aspects added to the node, beyond those that are mandatory for ```cm:folder``` or ```cm:content```).
 * ```namespace``` - the namespace URI (*not* prefix!) to use for the node.  Defaults to ```http://www.alfresco.org/model/content/1.0```.
 * ```parentAssociation``` - the parent association type to use for the node.  Defaults to ```cm:contains```.
-* ```versionComment``` - (since v2.1) the version comment to use for this version.  Defaults to ```null``` (no version comment).
+* ```versionComment``` - (since v2.1.0) the version comment to use for this version.  Defaults to ```null``` (no version comment).
 
 ##### Multi-Valued Properties
 
