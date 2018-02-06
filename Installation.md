@@ -9,7 +9,7 @@ To install the Alfresco Bulk Import Tool:
 1. Download the latest AMP file from [the project's release page](https://github.com/pmonks/alfresco-bulk-import/releases)
 2. Shutdown your Alfresco instance
 3. Make a backup of the original ```alfresco.war``` file.  For a default Tomcat installation, this is located in ```${ALFRESCO_HOME}/tomcat/webapps```
-4. Use the [Alfresco Module Management Tool](http://docs.alfresco.com/5.0/concepts/dev-extensions-modules-management-tool.html) to install the AMP file downloaded in step 1
+4. Use the [Alfresco Module Management Tool (MMT)](http://docs.alfresco.com/5.0/concepts/dev-extensions-modules-management-tool.html) to install the AMP file downloaded in step 1
 5. Restart Alfresco, watching the log carefully for errors
 
 Note: the embedded fork is unaffected by this operation - the two editions of the tool co-exist side-by-side.
@@ -17,6 +17,8 @@ Note: the embedded fork is unaffected by this operation - the two editions of th
 ### Validating the Install
 If the AMP file has been installed successfully, you will be able to browse to ```http://<alfrescohost>:<alfrescoport>/alfresco/s/bulk/import``` and see the tool's initiation UI.  If you have default local install of Alfresco this would be:
 [```http://localhost:8080/alfresco/s/bulk/import```](http://localhost:8080/alfresco/s/bulk/import)
+
+A 404 error with the message ```Script url /bulk/import does not map to a Web Script.``` indicates that the AMP was not installed - check the MMT output and Alfresco logs for more information.
 
 ----
 Back to [wiki home](https://github.com/pmonks/alfresco-bulk-import/wiki/Home).
