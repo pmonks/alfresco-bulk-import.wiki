@@ -20,7 +20,7 @@ Note: the embedded fork is unaffected by this operation - the two editions of th
 If the AMP file has been installed successfully, you will be able to browse to ```http://<alfrescohost>:<alfrescoport>/alfresco/s/bulk/import``` and see the tool's initiation UI.  If you have default local install of Alfresco this would be:
 [```http://localhost:8080/alfresco/s/bulk/import```](http://localhost:8080/alfresco/s/bulk/import)
 
-A 404 error with the message ```Script url /bulk/import does not map to a Web Script.``` indicates that the AMP was not installed - check the MMT output and Alfresco logs for more information.
+A 404 error with the message ```Script url /bulk/import does not map to a Web Script.``` indicates that the AMP was not installed properly - check the MMT output and Alfresco logs for more information.
 
 ----
 Back to [wiki home](https://github.com/pmonks/alfresco-bulk-import/wiki/Home).
