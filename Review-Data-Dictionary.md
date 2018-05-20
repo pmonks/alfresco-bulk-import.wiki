@@ -1,5 +1,10 @@
 One of the more common sources of failed imports are incorrectly deployed custom content models, or incorrectly referenced types, aspects or properties in a [shadow metadata file](https://github.com/pmonks/alfresco-bulk-import/wiki/Preparing-the-Source-Content#metadata).  These errors are fatal, and will terminate the bulk import.
 
+### Example Exceptions
+```
+org.alfresco.service.namespace.NamespaceException: Namespace prefix [prefix used in a shadow metadata file] is not mapped to a namespace URI
+```
+
 ### Data Dictionary Web Script
 
 Both of these issues can be troubleshot via the Data Dictionary Web Script that's included with the tool.  This Web Script displays a simple HTML representation of the entire Data Dictionary (i.e. content models) deployed to the running Alfresco server - if a custom content model isn't visible on that page it has **not** been deployed correctly.
