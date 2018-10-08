@@ -96,5 +96,6 @@ Some quick math, because I was intrigued.  On the JVM on my Mac (`java version "
 **A.** Generally these can be ignored without serious consequences - they're an indication that one of Alfresco's caches is full and has had to be flushed.  While there are performance impacts when this happens, your import should continue to function correctly (albeit more slowly than might otherwise happen).  That said you may wish to allocate more RAM to the Alfresco JVM (if possible) so that these caches can be sized larger.
 
 There used to be [a good blog post by Luis Cabaceira](https://www.alfresco.com/blogs/lcabaceira/2014/05/29/repository-caches/) that went into more detail on this, and other, Alfresco caching issues, but it looks like in migrating to their new "community" service, Alfresco lost that content and/or put it behind a sign up wall.  If you find it, please let me know so I can update this link!
+
 ----
 Back to [wiki home](https://github.com/pmonks/alfresco-bulk-import/wiki/Home).
