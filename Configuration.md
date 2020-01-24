@@ -21,7 +21,16 @@ alfresco-bulk-import.threadpool.keepAlive.time=10
 alfresco-bulk-import.threadpool.keepAlive.units=MINUTES
 ```
 
-Tuning Alfresco itself is also worthwhile, although in general I recommend focusing on the database as the first priority.
+Tuning Alfresco itself is also worthwhile, although in general I recommend focusing on the database as the first priority.  
+
+### Note on configuration for Alfresco versions 6.2+  
+Alfresco versions 6.2 and above, has a new class `ContentPropertyRestrictionInterceptor` that prevents using the `NodeService` from adding/updating the Content Property, which disables the tool's ability to set metadata.  
+
+This class has 2 properties that it reads from which can either completely disable the interceptor, or will read off a whitelist of package/class names.  
+
+The Properties are:  
+- `contentPropertyRestrictions.enabled` - Which if set to `contentPropertyRestrictions.enabled=false` will disable the interceptor for the whole application, allowing the import tool to function properly.  
+- `contentPropertyRestrictions.whitelist` - Which requires a package or class name (comma delimited list, if adding more than one class/package). When using the out of the box tool. The property should be set as such: `contentPropertyRestrictions.whitelist=org.alfresco.extension.bulkimport.impl.BatchImporterImpl`. This property allows any classes in the whitelist to set the content data of a node without being intercepted. 
 
 ----
 Back to [wiki home](https://github.com/pmonks/alfresco-bulk-import/wiki/Home).
