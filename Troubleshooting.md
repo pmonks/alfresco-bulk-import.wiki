@@ -34,7 +34,23 @@ Note that enabling this level of logging output will slow down the Bulk Import T
 
 ### Validating that Custom Content Models have been Deployed to the Repository
 
-If you're seeing errors from the repository related to custom metadata properties, it's worth running the [Data Dictionary Web Script](https://github.com/pmonks/alfresco-bulk-import/wiki/Review-Data-Dictionary) to confirm that the custom model has been correctly deployed to the repository.  This Web Script displays a simple HTML representation of the entire Data Dictionary that's registered with the running Alfresco server - if a custom content model isn't visible on that page it has **not** been deployed correctly.
+If you're seeing errors from the repository related to custom metadata properties, it's worth running the [Data Dictionary Web Script](https://github.com/pmonks/alfresco-bulk-import/wiki/Review-Data-Dictionary) to confirm that the custom model has been correctly deployed to the repository.  This Web Script displays a simple HTML representation of the entire Data Dictionary that's registered with the running Alfresco server - if a custom content model isn't visible on that page it has **not** been deployed correctly.  
+
+### Alfresco version 6.2 or newer
+
+As of Alfresco versions 6.2 or newer, there is a Content Property Restriction Interceptor that prevents the setting of the Content property through the NodeService. This prevention shows up as an error that looks like this:    
+```
+The node's content can't be updated via NodeService#addProperties directly: 
+    node: workspace://SpacesStore/a8e2f27d-b34c-483c-8dc6-b329b06be0ad
+    property name: content
+  org.alfresco.service.cmr.dictionary.InvalidTypeException: 00220051 The node's content can't be updated via NodeService#addProperties directly: 
+    node: workspace://SpacesStore/a8e2f27d-b34c-483c-8dc6-b329b06be0ad
+    property name: content
+ 	at org.alfresco.repo.node.ContentPropertyRestrictionInterceptor.invoke(ContentPropertyRestrictionInterceptor.java:147)
+ 	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:186)
+ 	at org.alfresco.repo.audit.DisableAuditableBehaviourInterceptor.invoke(DisableAuditableBehaviourInterceptor.java:120)
+```  
+Please visit the [Configuration page](https://github.com/pmonks/alfresco-bulk-import/wiki/Configuration) for more details on how to configure Alfresco to allow the Bulk Import Tool to the "whitelist" of classes allowed bypass this security feature.
 
 ### Commonly Seen Symptoms
 
